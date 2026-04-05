@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* === REQUIRED FOR DARK MODE IN TAILWIND v4 === */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-trust-primary: #2563eb;
+  --color-trust-secondary: #0f172a;
+  --color-trust-accent: #10b981;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+  html {
+    @apply transition-colors duration-300 scroll-smooth;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased transition-colors duration-300;
+  }
+
+  /* Global dark mode overrides */
+  html.dark body {
+    @apply bg-slate-950 text-slate-50;
+  }
+
+  /* Ensure all layout wrappers inherit the theme color */
+  #root {
+    @apply bg-inherit min-h-screen;
+  }
+}
+
+@layer components {
+  .dashboard-card {
+    @apply bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm p-6 hover:shadow-md transition-all;
+  }
+  
+  .input-standard {
+    @apply w-full px-4 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-trust-primary outline-none transition-all dark:text-white;
+  }
+}
